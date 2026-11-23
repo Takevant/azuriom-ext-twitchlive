@@ -2,10 +2,6 @@
 
 @section('title', trans('twitch-live::messages.title'))
 
-@push('styles')
-    <link href="{{ plugin_asset('twitch-live', 'css/twitch-live.css') }}" rel="stylesheet">
-@endpush
-
 @section('content')
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
         <div>
