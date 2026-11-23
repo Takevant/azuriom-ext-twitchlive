@@ -19,7 +19,7 @@
         <ul class="list-group list-group-flush">
             @forelse($ptlStreams as $stream)
                 <li class="list-group-item">
-                    <a href="https://www.twitch.tv/{{ $stream['login'] }}" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-2 text-reset">
+                    <a href="https://www.twitch.tv/{{ $stream['login'] }}" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-2 text-reset text-decoration-none">
                         @include('twitch-live::_avatar', ['avatar' => $stream['avatar'], 'name' => $stream['name'], 'size' => 32])
                         <span class="overflow-hidden flex-grow-1">
                             <span class="d-block fw-semibold text-truncate">{{ $stream['name'] }}</span>
