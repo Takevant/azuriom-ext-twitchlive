@@ -1,19 +1,19 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Providers;
+namespace Azuriom\Plugin\TktTwitchLive\Providers;
 
 use Azuriom\Extensions\Plugin\BasePluginServiceProvider;
 use Azuriom\Models\ActionLog;
 use Azuriom\Models\Permission;
-use Azuriom\Plugin\TwitchLive\Commands\RefreshLiveCommand;
-use Azuriom\Plugin\TwitchLive\Middleware\InjectLiveBadge;
-use Azuriom\Plugin\TwitchLive\Models\Streamer;
-use Azuriom\Plugin\TwitchLive\Twitch\LiveStreams;
-use Azuriom\Plugin\TwitchLive\View\ProfileCardComposer;
+use Azuriom\Plugin\TktTwitchLive\Commands\RefreshLiveCommand;
+use Azuriom\Plugin\TktTwitchLive\Middleware\InjectLiveBadge;
+use Azuriom\Plugin\TktTwitchLive\Models\Streamer;
+use Azuriom\Plugin\TktTwitchLive\Twitch\LiveStreams;
+use Azuriom\Plugin\TktTwitchLive\View\ProfileCardComposer;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\View;
 
-class TwitchLiveServiceProvider extends BasePluginServiceProvider
+class TktTwitchLiveServiceProvider extends BasePluginServiceProvider
 {
     /**
      * The plugin's global HTTP middleware stack.
@@ -48,17 +48,17 @@ class TwitchLiveServiceProvider extends BasePluginServiceProvider
         $this->registerAdminNavigation();
 
         Permission::registerPermissions([
-            'twitch-live.admin' => 'twitch-live::admin.permission',
+            'tkt-twitch-live.admin' => 'tkt-twitch-live::admin.permission',
         ]);
 
         ActionLog::registerLogModels([
             Streamer::class,
-        ], 'twitch-live::admin.logs');
+        ], 'tkt-twitch-live::admin.logs');
 
-        ActionLog::registerLogs('twitch-live.settings.updated', [
+        ActionLog::registerLogs('tkt-twitch-live.settings.updated', [
             'icon' => 'twitch',
             'color' => 'info',
-            'message' => 'twitch-live::admin.logs.settings',
+            'message' => 'tkt-twitch-live::admin.logs.settings',
         ]);
 
         View::composer('profile.index', ProfileCardComposer::class);
@@ -74,7 +74,7 @@ class TwitchLiveServiceProvider extends BasePluginServiceProvider
     protected function schedule(Schedule $schedule): void
     {
         // The command only calls Twitch when the cached state has expired.
-        $schedule->command('twitch-live:refresh')
+        $schedule->command('tkt-twitch-live:refresh')
             ->everyMinute()
             ->withoutOverlapping()
             ->runInBackground();
@@ -88,7 +88,7 @@ class TwitchLiveServiceProvider extends BasePluginServiceProvider
     protected function routeDescriptions(): array
     {
         return [
-            'twitch-live.index' => trans('twitch-live::messages.title'),
+            'tkt-twitch-live.index' => trans('tkt-twitch-live::messages.title'),
         ];
     }
 
@@ -100,15 +100,15 @@ class TwitchLiveServiceProvider extends BasePluginServiceProvider
     protected function adminNavigation(): array
     {
         return [
-            'twitch-live' => [
-                'name' => trans('twitch-live::admin.nav.title'),
+            'tkt-twitch-live' => [
+                'name' => trans('tkt-twitch-live::admin.nav.title'),
                 'type' => 'dropdown',
                 'icon' => 'bi bi-twitch',
-                'route' => 'twitch-live.admin.*',
-                'permission' => 'twitch-live.admin',
+                'route' => 'tkt-twitch-live.admin.*',
+                'permission' => 'tkt-twitch-live.admin',
                 'items' => [
-                    'twitch-live.admin.streamers.index' => trans('twitch-live::admin.nav.streamers'),
-                    'twitch-live.admin.settings' => trans('twitch-live::admin.nav.settings'),
+                    'tkt-twitch-live.admin.streamers.index' => trans('tkt-twitch-live::admin.nav.streamers'),
+                    'tkt-twitch-live.admin.settings' => trans('tkt-twitch-live::admin.nav.settings'),
                 ],
             ],
         ];

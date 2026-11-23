@@ -1,8 +1,8 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Commands;
+namespace Azuriom\Plugin\TktTwitchLive\Commands;
 
-use Azuriom\Plugin\TwitchLive\Twitch\LiveStreams;
+use Azuriom\Plugin\TktTwitchLive\Twitch\LiveStreams;
 use Illuminate\Console\Command;
 
 class RefreshLiveCommand extends Command
@@ -12,7 +12,7 @@ class RefreshLiveCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'twitch-live:refresh {--force : Refresh even if the cache is still valid}';
+    protected $signature = 'tkt-twitch-live:refresh {--force : Refresh even if the cache is still valid}';
 
     /**
      * The console command description.

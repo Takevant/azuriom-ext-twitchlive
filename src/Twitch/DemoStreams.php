@@ -1,6 +1,6 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Twitch;
+namespace Azuriom\Plugin\TktTwitchLive\Twitch;
 
 use Illuminate\Support\Collection;
 
@@ -36,7 +36,7 @@ class DemoStreams
     ];
 
     /**
-     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TwitchLive\Models\Streamer>  $streamers
+     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TktTwitchLive\Models\Streamer>  $streamers
      * @return array<int, array<string, mixed>>
      */
     public static function generate(Collection $streamers): array
@@ -67,7 +67,7 @@ class DemoStreams
                 'viewers' => ($streamer->is_featured ? 180 : 4) + $hash % 260,
                 'started_at' => now()->startOfHour()->subMinutes(15 + $hash % 200)->toIso8601ZuluString(),
                 'language' => 'en',
-                'thumbnail' => plugin_asset('twitch-live', 'img/demo-'.(($index % 4) + 1).'.svg'),
+                'thumbnail' => plugin_asset('tkt-twitch-live', 'img/demo-'.(($index % 4) + 1).'.svg'),
             ];
         }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Twitch;
+namespace Azuriom\Plugin\TktTwitchLive\Twitch;
 
 use RuntimeException;
 

@@ -1,10 +1,10 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Requests;
+namespace Azuriom\Plugin\TktTwitchLive\Requests;
 
 use Azuriom\Http\Requests\Traits\ConvertCheckbox;
 use Azuriom\Models\User;
-use Azuriom\Plugin\TwitchLive\Models\Streamer;
+use Azuriom\Plugin\TktTwitchLive\Models\Streamer;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -43,7 +43,7 @@ class StreamerRequest extends FormRequest
         return [
             'login' => [
                 'required', 'string', 'regex:'.Streamer::LOGIN_REGEX,
-                Rule::unique('twitch_live_streamers', 'login')->ignore($streamer?->id),
+                Rule::unique('tkt_twitch_live_streamers', 'login')->ignore($streamer?->id),
             ],
             'user_name' => ['nullable', 'string', 'max:50', 'exists:users,name'],
             'is_featured' => ['boolean'],
@@ -70,8 +70,8 @@ class StreamerRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'login' => trans('twitch-live::messages.fields.login'),
-            'user_name' => trans('twitch-live::admin.streamers.member'),
+            'login' => trans('tkt-twitch-live::messages.fields.login'),
+            'user_name' => trans('tkt-twitch-live::admin.streamers.member'),
         ];
     }
 }

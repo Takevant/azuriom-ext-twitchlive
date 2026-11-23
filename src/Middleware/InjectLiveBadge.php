@@ -1,9 +1,9 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Middleware;
+namespace Azuriom\Plugin\TktTwitchLive\Middleware;
 
-use Azuriom\Plugin\TwitchLive\Twitch\LiveStreams;
-use Azuriom\Plugin\TwitchLive\Twitch\Settings;
+use Azuriom\Plugin\TktTwitchLive\Twitch\LiveStreams;
+use Azuriom\Plugin\TktTwitchLive\Twitch\Settings;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -35,9 +35,9 @@ class InjectLiveBadge
             return $response;
         }
 
-        $html = view('twitch-live::badge', [
+        $html = view('tkt-twitch-live::badge', [
             'count' => $count,
-            'url' => route('twitch-live.index'),
+            'url' => route('tkt-twitch-live.index'),
         ])->render();
 
         $response->setContent(substr_replace($content, $html, $position, 0));
@@ -54,7 +54,7 @@ class InjectLiveBadge
             && ! $request->is('admin', 'admin/*', 'api/*')
             && $response->getStatusCode() === 200
             && str_contains((string) $response->headers->get('Content-Type'), 'text/html')
-            && Route::has('twitch-live.index')
+            && Route::has('tkt-twitch-live.index')
             && Settings::navbarBadge();
     }
 }

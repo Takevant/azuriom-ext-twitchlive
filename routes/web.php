@@ -1,7 +1,7 @@
 <?php
 
-use Azuriom\Plugin\TwitchLive\Controllers\ChannelController;
-use Azuriom\Plugin\TwitchLive\Controllers\TwitchLiveController;
+use Azuriom\Plugin\TktTwitchLive\Controllers\ChannelController;
+use Azuriom\Plugin\TktTwitchLive\Controllers\TwitchLiveController;
 use Illuminate\Support\Facades\Route;
 
 /*

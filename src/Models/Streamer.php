@@ -1,10 +1,10 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Models;
+namespace Azuriom\Plugin\TktTwitchLive\Models;
 
 use Azuriom\Models\Traits\Loggable;
 use Azuriom\Models\User;
-use Azuriom\Plugin\TwitchLive\Twitch\LiveStreams;
+use Azuriom\Plugin\TktTwitchLive\Twitch\LiveStreams;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -29,7 +29,7 @@ class Streamer extends Model
 {
     use Loggable;
 
-    public const CACHE_KEY = 'twitch-live.streamers';
+    public const CACHE_KEY = 'tkt-twitch-live.streamers';
 
     public const STATUSES = ['approved', 'pending', 'rejected'];
 
@@ -43,7 +43,7 @@ class Streamer extends Model
      *
      * @var string
      */
-    protected $table = 'twitch_live_streamers';
+    protected $table = 'tkt_twitch_live_streamers';
 
     /**
      * The attributes that are mass assignable.

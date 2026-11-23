@@ -1,9 +1,9 @@
 <?php
 
-namespace Azuriom\Plugin\TwitchLive\Tests;
+namespace Azuriom\Plugin\TktTwitchLive\Tests;
 
-use Azuriom\Plugin\TwitchLive\Twitch\TwitchClient;
-use Azuriom\Plugin\TwitchLive\Twitch\TwitchException;
+use Azuriom\Plugin\TktTwitchLive\Twitch\TwitchClient;
+use Azuriom\Plugin\TktTwitchLive\Twitch\TwitchException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 /**
  * Run from the Azuriom root:
- *   vendor/bin/phpunit plugins/twitch-live/tests
+ *   vendor/bin/phpunit plugins/tkt-twitch-live/tests
  */
 class TwitchClientTest extends TestCase
 {

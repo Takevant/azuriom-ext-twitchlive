@@ -1,10 +1,10 @@
 {
-    "name": "azuriom/twitch-live",
+    "name": "azuriom/tkt-twitch-live",
     "type": "azuriom-plugin",
     "description": "Show which of your streamers are live on Twitch: live page, player, widget and navbar counter.",
     "autoload": {
         "psr-4": {
-            "Azuriom\\Plugin\\TwitchLive\\": "src/"
+            "Azuriom\\Plugin\\TktTwitchLive\\": "src/"
         }
     },
     "replace": {
