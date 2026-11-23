@@ -27,11 +27,11 @@
                 <li class="list-group-item">
                     <a href="https://www.twitch.tv/{{ $stream['login'] }}" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center gap-2 text-reset">
                         @include('twitch-live::_avatar', ['avatar' => $stream['avatar'], 'name' => $stream['name'], 'size' => 32])
-                        <span class="min-w-0 flex-grow-1">
+                        <span class="overflow-hidden flex-grow-1">
                             <span class="d-block fw-semibold text-truncate">{{ $stream['name'] }}</span>
                             <span class="d-block small text-body-secondary text-truncate" title="{{ $stream['title'] }}">{{ $stream['title'] }}</span>
                         </span>
-                        <span class="small text-nowrap"><span class="ptl-dot"></span> {{ number_format($stream['viewers'], 0, ',', ' ') }}</span>
+                        <span class="small text-nowrap"><i class="bi bi-record-fill text-danger" aria-hidden="true"></i> {{ number_format($stream['viewers'], 0, ',', ' ') }}</span>
                     </a>
                 </li>
             @empty

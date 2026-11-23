@@ -1,5 +1,6 @@
+@php($avatarSize = (int) ($size ?? 40))
 @if(! empty($avatar))
-    <img src="{{ $avatar }}" alt="" class="ptl-avatar" loading="lazy" width="{{ $size ?? 40 }}" height="{{ $size ?? 40 }}" @isset($size) style="width: {{ $size }}px; height: {{ $size }}px" @endisset>
+    <img src="{{ $avatar }}" alt="" class="rounded-circle object-fit-cover flex-shrink-0" loading="lazy" width="{{ $avatarSize }}" height="{{ $avatarSize }}" style="width: {{ $avatarSize }}px; height: {{ $avatarSize }}px">
 @else
-    <span class="ptl-avatar ptl-avatar-placeholder" aria-hidden="true" @isset($size) style="width: {{ $size }}px; height: {{ $size }}px" @endisset>{{ Str::upper(Str::substr($name, 0, 1)) }}</span>
+    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-bg-primary fw-bold flex-shrink-0" aria-hidden="true" style="width: {{ $avatarSize }}px; height: {{ $avatarSize }}px">{{ Str::upper(Str::substr($name, 0, 1)) }}</span>
 @endif

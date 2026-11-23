@@ -29,16 +29,16 @@
     @endif
 
     @if($featured !== null)
-        <div class="card mb-4 ptl-featured">
+        <div class="card mb-4 border-primary border-2">
             <div class="row g-0">
                 <div class="col-lg-8">
                     @if($state['demo'])
-                        <div class="ratio ratio-16x9 ptl-thumb rounded-start">
+                        <div class="ratio ratio-16x9 overflow-hidden bg-dark rounded-start">
                             <div>
                                 @if($featured['thumbnail'])
-                                    <img src="{{ $featured['thumbnail'] }}" alt="">
+                                    <img src="{{ $featured['thumbnail'] }}" alt="" class="w-100 h-100 object-fit-cover">
                                 @endif
-                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4" style="background: rgba(0,0,0,.55)">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4 bg-dark bg-opacity-50">
                                     <p class="text-white text-center mb-0"><i class="bi bi-play-circle fs-1 d-block mb-2"></i>{{ trans('twitch-live::messages.demo_player', ['name' => $featured['name']]) }}</p>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@
                         </div>
                         <p class="mb-2">{{ $featured['title'] }}</p>
                         <ul class="list-unstyled small text-body-secondary mb-3">
-                            <li><span class="ptl-dot me-1"></span> {{ trans_choice('twitch-live::messages.viewers', $featured['viewers'], ['count' => number_format($featured['viewers'], 0, ',', ' ')]) }}</li>
+                            <li><i class="bi bi-record-fill text-danger" aria-hidden="true"></i> {{ trans_choice('twitch-live::messages.viewers', $featured['viewers'], ['count' => number_format($featured['viewers'], 0, ',', ' ')]) }}</li>
                             @if($featured['game_name'] !== '')
                                 <li><i class="bi bi-controller"></i> {{ $featured['game_name'] }}</li>
                             @endif
