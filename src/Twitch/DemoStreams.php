@@ -24,7 +24,7 @@ class DemoStreams
             'titles' => ['Roleplay night on the server', 'Opening the new city shop'],
         ],
         [
-            'id' => Settings::MINECRAFT_GAME_ID,
+            'id' => '27471',
             'name' => 'Minecraft',
             'titles' => ['Hardcore survival, day 42', 'Building the new spawn of the server!'],
         ],

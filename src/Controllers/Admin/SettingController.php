@@ -21,7 +21,7 @@ class SettingController extends Controller
             'clientId' => Settings::clientId(),
             'hasSecret' => Settings::clientSecret() !== null,
             'demoMode' => Settings::demoMode(),
-            'onlyMinecraft' => Settings::onlyMinecraft(),
+            'games' => implode(', ', Settings::games()),
             'titleKeyword' => Settings::titleKeyword(),
             'cacheMinutes' => Settings::cacheMinutes(),
             'navbarBadge' => Settings::navbarBadge(),
@@ -38,6 +38,7 @@ class SettingController extends Controller
         $validated = $request->validate([
             'client_id' => ['nullable', 'string', 'max:100', 'alpha_num:ascii'],
             'client_secret' => ['nullable', 'string', 'max:100', 'alpha_num:ascii'],
+            'games' => ['nullable', 'string', 'max:255'],
             'title_keyword' => ['nullable', 'string', 'max:50'],
             'cache_minutes' => ['required', 'integer', 'min:1', 'max:60'],
         ]);
@@ -47,7 +48,8 @@ class SettingController extends Controller
             'twitch-live.title_keyword' => $validated['title_keyword'] ?? null,
             'twitch-live.cache_minutes' => $validated['cache_minutes'],
             'twitch-live.demo_mode' => $request->boolean('demo_mode'),
-            'twitch-live.only_minecraft' => $request->boolean('only_minecraft'),
+            'twitch-live.games' => implode(', ', Settings::parseGames($validated['games'] ?? '')) ?: null,
+            'twitch-live.only_minecraft' => null, // Replaced by the games filter.
             'twitch-live.navbar_badge' => $request->boolean('navbar_badge'),
             'twitch-live.player_submissions' => $request->boolean('player_submissions'),
         ];

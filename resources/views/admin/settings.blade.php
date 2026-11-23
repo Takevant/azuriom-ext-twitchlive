@@ -88,9 +88,14 @@
                 <h2 class="card-title h6 mb-0"><i class="bi bi-funnel"></i> {{ trans('twitch-live::admin.settings.filters') }}</h2>
             </div>
             <div class="card-body">
-                <div class="mb-3 form-check form-switch">
-                    <input type="checkbox" class="form-check-input" id="minecraftSwitch" name="only_minecraft" @checked(old('only_minecraft', $onlyMinecraft))>
-                    <label class="form-check-label" for="minecraftSwitch">{{ trans('twitch-live::admin.settings.only_minecraft') }}</label>
+                <div class="mb-3">
+                    <label class="form-label" for="gamesInput">{{ trans('twitch-live::admin.settings.games') }}</label>
+                    <input type="text" class="form-control @error('games') is-invalid @enderror" id="gamesInput" name="games" value="{{ old('games', $games) }}" maxlength="255" aria-describedby="gamesHelp">
+                    <div id="gamesHelp" class="form-text">{{ trans('twitch-live::admin.settings.games_help') }}</div>
+
+                    @error('games')
+                    <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
+                    @enderror
                 </div>
 
                 <div class="mb-0">

@@ -14,7 +14,7 @@ Azuriom plugin · v1.0.0 · by Takevant
 - **"Live now" widget** to include in any theme view.
 - **Optional live counter in the navbar**, added next to every navbar link pointing to the live page (and on its parent dropdown toggle). It only reads the cache and never calls Twitch.
 - **Channel declaration by players** from their profile ("My Twitch channel" card). An administrator approves or rejects each declared channel.
-- **Filters**: only Minecraft streams and/or a required keyword in the stream title (case insensitive).
+- **Filters**: only the streams of some games (Twitch category names) and/or a required keyword in the stream title (case insensitive).
 - **Resilient**: on a network or API error, the page keeps working and shows the last known state with a warning. The error is logged and visible in the admin panel, and a new attempt is made after one minute.
 - **Demo mode** (disabled by default) that simulates streams from the streamers list without calling Twitch, clearly flagged in the admin panel and on the public page.
 - **Encrypted credentials**: the Twitch Client ID and Client Secret are stored encrypted in the database.
@@ -83,7 +83,7 @@ Channels declared by players appear in a separate "Channels declared by players"
 | Setting | Default | Description |
 | --- | --- | --- |
 | Client ID / Client Secret | none | Twitch application credentials, stored encrypted. Leave the secret empty to keep the saved one. |
-| Only Minecraft streams | Off | Keep only streams whose game is Minecraft. |
+| Games | All games | Keep only the streams of these games: Twitch category names separated by commas, like `Minecraft, Rust`. |
 | Required keyword in the title | none | Keep only streams whose title contains this keyword. |
 | Cache duration | 3 minutes | Between 1 and 60 minutes. Maximum frequency of the Twitch API calls. |
 | Navbar live counter | On | Show the number of live streams next to the "Live streamers" navbar link. |

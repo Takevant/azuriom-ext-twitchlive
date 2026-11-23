@@ -134,14 +134,14 @@ class LiveStreams
     public function decorate(array $streams, Collection $streamers, array $profiles = []): array
     {
         $byLogin = $streamers->keyBy('login');
-        $onlyMinecraft = Settings::onlyMinecraft();
+        $games = array_map('mb_strtolower', Settings::games());
         $keyword = Settings::titleKeyword();
 
         return collect($streams)
             ->filter(fn (array $stream) => $byLogin->has($stream['login']))
-            ->filter(fn (array $stream) => ! $onlyMinecraft
-                || $stream['game_id'] === Settings::MINECRAFT_GAME_ID
-                || strcasecmp($stream['game_name'], 'Minecraft') === 0)
+            ->filter(fn (array $stream) => $games === []
+                || in_array((string) $stream['game_id'], $games, true)
+                || in_array(mb_strtolower($stream['game_name']), $games, true))
             ->filter(fn (array $stream) => $keyword === null || Str::contains($stream['title'], $keyword, true))
             ->map(function (array $stream) use ($byLogin, $profiles) {
                 /** @var \Azuriom\Plugin\TwitchLive\Models\Streamer $streamer */

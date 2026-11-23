@@ -11,11 +11,6 @@ class Settings
 {
     public const PREFIX = 'twitch-live.';
 
-    /**
-     * Twitch category id of Minecraft.
-     */
-    public const MINECRAFT_GAME_ID = '27471';
-
     public static function clientId(): ?string
     {
         return self::decrypted('client_id');
@@ -36,9 +31,34 @@ class Settings
         return (bool) setting(self::PREFIX.'demo_mode', false);
     }
 
-    public static function onlyMinecraft(): bool
+    /**
+     * The Twitch games (category names or ids) to keep, all games when empty.
+     *
+     * @return string[]
+     */
+    public static function games(): array
     {
-        return (bool) setting(self::PREFIX.'only_minecraft', false);
+        $games = setting(self::PREFIX.'games');
+
+        // Setting of the former "only Minecraft streams" option.
+        if ($games === null && setting(self::PREFIX.'only_minecraft', false)) {
+            return ['Minecraft'];
+        }
+
+        return self::parseGames((string) $games);
+    }
+
+    /**
+     * @return string[]
+     */
+    public static function parseGames(string $games): array
+    {
+        return collect(explode(',', $games))
+            ->map(fn (string $game) => trim($game))
+            ->filter(fn (string $game) => $game !== '')
+            ->unique(fn (string $game) => mb_strtolower($game))
+            ->values()
+            ->all();
     }
 
     public static function titleKeyword(): ?string
