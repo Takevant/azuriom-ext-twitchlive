@@ -9,7 +9,7 @@
 @endphp
 
 @if($ptlStreams !== [] || ! ($hideWhenEmpty ?? false))
-    <div class="card twitch-live-widget mb-4">
+    <div class="card tkt-twitch-live-widget mb-4">
         <div class="card-header d-flex align-items-center justify-content-between">
             <span class="fw-semibold"><i class="bi bi-twitch text-primary"></i> {{ trans('tkt-twitch-live::messages.widget.title') }}</span>
             @if(count($ptlState['streams']) > 0)
