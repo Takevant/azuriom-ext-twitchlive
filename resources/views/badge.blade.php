@@ -10,9 +10,7 @@
             }
 
             var badge = document.createElement('span');
-            badge.className = 'badge rounded-pill ms-1 twitch-live-badge';
-            badge.style.background = '#eb0400';
-            badge.style.color = '#fff';
+            badge.className = 'badge rounded-pill ms-1 text-bg-danger twitch-live-badge';
             badge.title = label;
             badge.setAttribute('aria-label', label);
             badge.textContent = @json((string) $count);

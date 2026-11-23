@@ -9,7 +9,7 @@
 @section('content')
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
         <div>
-            <h1 class="mb-1"><i class="bi bi-twitch" style="color: #9146ff"></i> {{ trans('twitch-live::messages.title') }}</h1>
+            <h1 class="mb-1"><i class="bi bi-twitch text-primary"></i> {{ trans('twitch-live::messages.title') }}</h1>
             <p class="text-body-secondary mb-0">{{ trans('twitch-live::messages.subtitle') }}</p>
         </div>
         @if($state['updated_at'])
@@ -73,7 +73,7 @@
                                 <li><i class="bi bi-clock"></i> {{ trans('twitch-live::messages.since', ['duration' => $duration]) }}</li>
                             @endif
                         </ul>
-                        <a href="https://www.twitch.tv/{{ $featured['login'] }}" class="btn btn-primary mt-auto" target="_blank" rel="noopener noreferrer" style="background: #9146ff; border-color: #9146ff">
+                        <a href="https://www.twitch.tv/{{ $featured['login'] }}" class="btn btn-primary mt-auto" target="_blank" rel="noopener noreferrer">
                             <i class="bi bi-twitch"></i> {{ trans('twitch-live::messages.watch') }}
                         </a>
                     </div>

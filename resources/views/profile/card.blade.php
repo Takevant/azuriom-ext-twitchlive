@@ -5,7 +5,7 @@
         $statusColor = ['approved' => 'success', 'pending' => 'warning', 'rejected' => 'danger'][$streamer->status] ?? 'secondary';
     @endphp
     <p>
-        <i class="bi bi-twitch" style="color: #9146ff"></i>
+        <i class="bi bi-twitch text-primary"></i>
         <a href="{{ $streamer->channelUrl() }}" target="_blank" rel="noopener noreferrer">twitch.tv/{{ $streamer->login }}</a>
         <span class="badge text-bg-{{ $statusColor }}">{{ trans('twitch-live::messages.profile.status.'.$streamer->status) }}</span>
     </p>
