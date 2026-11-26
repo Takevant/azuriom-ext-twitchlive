@@ -1,10 +1,10 @@
 <?php
 
-namespace Azuriom\Plugin\TktTwitchLive\View;
+namespace Azuriom\Plugin\TwitchLive\View;
 
 use Azuriom\Extensions\Plugin\UserProfileCardComposer;
-use Azuriom\Plugin\TktTwitchLive\Models\Streamer;
-use Azuriom\Plugin\TktTwitchLive\Twitch\Settings;
+use Azuriom\Plugin\TwitchLive\Models\Streamer;
+use Azuriom\Plugin\TwitchLive\Twitch\Settings;
 use Illuminate\Support\Facades\Auth;
 
 class ProfileCardComposer extends UserProfileCardComposer
@@ -20,8 +20,8 @@ class ProfileCardComposer extends UserProfileCardComposer
 
         return [
             [
-                'name' => trans('tkt-twitch-live::messages.profile.title'),
-                'view' => 'tkt-twitch-live::profile.card',
+                'name' => trans('twitch-live::messages.profile.title'),
+                'view' => 'twitch-live::profile.card',
                 'data' => [
                     'streamer' => Streamer::where('user_id', Auth::id())->first(),
                 ],

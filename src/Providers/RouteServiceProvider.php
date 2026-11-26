@@ -1,6 +1,6 @@
 <?php
 
-namespace Azuriom\Plugin\TktTwitchLive\Providers;
+namespace Azuriom\Plugin\TwitchLive\Providers;
 
 use Azuriom\Extensions\Plugin\BaseRouteServiceProvider;
 use Illuminate\Support\Facades\Route;

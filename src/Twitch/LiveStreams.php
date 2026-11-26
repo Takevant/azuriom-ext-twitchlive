@@ -1,8 +1,8 @@
 <?php
 
-namespace Azuriom\Plugin\TktTwitchLive\Twitch;
+namespace Azuriom\Plugin\TwitchLive\Twitch;
 
-use Azuriom\Plugin\TktTwitchLive\Models\Streamer;
+use Azuriom\Plugin\TwitchLive\Models\Streamer;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
@@ -19,17 +19,17 @@ class LiveStreams
     /**
      * Current state, expires after the configured cache duration.
      */
-    public const CACHE_KEY = 'tkt-twitch-live.live';
+    public const CACHE_KEY = 'twitch-live.live';
 
     /**
      * Last successfully fetched state, kept forever as a fallback.
      */
-    public const LAST_KEY = 'tkt-twitch-live.last';
+    public const LAST_KEY = 'twitch-live.last';
 
     /**
      * Twitch profiles (display name and avatar) of the streamers.
      */
-    public const USERS_KEY = 'tkt-twitch-live.users';
+    public const USERS_KEY = 'twitch-live.users';
 
     public function __construct(protected ?TwitchClient $client = null) {}
 
@@ -129,7 +129,7 @@ class LiveStreams
     /**
      * Apply the filters, attach the community data and sort the streams.
      *
-     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TktTwitchLive\Models\Streamer>  $streamers
+     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TwitchLive\Models\Streamer>  $streamers
      */
     public function decorate(array $streams, Collection $streamers, array $profiles = []): array
     {
@@ -144,7 +144,7 @@ class LiveStreams
                 || in_array(mb_strtolower($stream['game_name']), $games, true))
             ->filter(fn (array $stream) => $keyword === null || Str::contains($stream['title'], $keyword, true))
             ->map(function (array $stream) use ($byLogin, $profiles) {
-                /** @var \Azuriom\Plugin\TktTwitchLive\Models\Streamer $streamer */
+                /** @var \Azuriom\Plugin\TwitchLive\Models\Streamer $streamer */
                 $streamer = $byLogin->get($stream['login']);
                 $profile = $profiles[$stream['login']] ?? null;
 
@@ -166,7 +166,7 @@ class LiveStreams
     /**
      * Get the Twitch profiles, refreshed once a day, and keep them on the streamers.
      *
-     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TktTwitchLive\Models\Streamer>  $streamers
+     * @param  \Illuminate\Support\Collection<int, \Azuriom\Plugin\TwitchLive\Models\Streamer>  $streamers
      */
     protected function profiles(TwitchClient $client, Collection $streamers): array
     {

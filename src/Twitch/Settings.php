@@ -1,6 +1,6 @@
 <?php
 
-namespace Azuriom\Plugin\TktTwitchLive\Twitch;
+namespace Azuriom\Plugin\TwitchLive\Twitch;
 
 use Illuminate\Contracts\Encryption\DecryptException;
 
@@ -9,7 +9,7 @@ use Illuminate\Contracts\Encryption\DecryptException;
  */
 class Settings
 {
-    public const PREFIX = 'tkt-twitch-live.';
+    public const PREFIX = 'twitch-live.';
 
     public static function clientId(): ?string
     {

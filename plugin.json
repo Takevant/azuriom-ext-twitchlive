@@ -1,5 +1,5 @@
 {
-    "id": "tkt-twitch-live",
+    "id": "twitch-live",
     "name": "Twitch Live",
     "description": "Show which of your streamers are live on Twitch: live page, player, widget and navbar counter.",
     "version": "1.0.0",
@@ -9,7 +9,7 @@
     ],
     "azuriom_api": "1.1.0",
     "providers": [
-        "\\Azuriom\\Plugin\\TktTwitchLive\\Providers\\TktTwitchLiveServiceProvider",
-        "\\Azuriom\\Plugin\\TktTwitchLive\\Providers\\RouteServiceProvider"
+        "\\Azuriom\\Plugin\\TwitchLive\\Providers\\TwitchLiveServiceProvider",
+        "\\Azuriom\\Plugin\\TwitchLive\\Providers\\RouteServiceProvider"
     ]
 }
